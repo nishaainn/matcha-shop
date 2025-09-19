@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAQ MATCHA - Premium Matcha Haven</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=Crimson+Text:wght@400;600&family=Amatic+SC:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --matcha-primary: #7cb342;
+            --matcha-light: #aed581;
+            --matcha-soft: #f1f8e9;
+            --cream: #fefefe;
+            --warm-white: #faf9f7;
+            --soft-gray: #f5f5f3;
+            --text-primary: #2e2e2e;
+            --text-secondary: #666;
+            --accent: #558b2f;
+            --cute-pink: #ffcccb;
+            --sunny-yellow: #ffeb3b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--matcha-soft) 0%, var(--warm-white) 50%, var(--cream) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Floating Elements */
+        .floating-leaves {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .leaf {
+            position: absolute;
+            font-size: 1.8rem;
+            color: var(--matcha-light);
+            opacity: 0.4;
+            animation: float-leaf 12s infinite ease-in-out;
+        }
+
+        .leaf:nth-child(odd) { animation-duration: 18s; }
+        .leaf:nth-child(3n) { animation-duration: 22s; }
+
+        @keyframes float-leaf {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.4; }
+            90% { opacity: 0.4; }
+            100% {
+                transform: translateY(-100px) translateX(150px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            background: radial-gradient(ellipse at center, rgba(174, 213, 129, 0.15) 0%, transparent 70%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="g1"><stop offset="0%" stop-color="rgba(174,213,129,0.08)"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs><circle cx="200" cy="300" r="180" fill="url(%23g1)"><animateTransform attributeName="transform" type="translate" values="0 0; 60 -40; 0 0" dur="18s" repeatCount="indefinite"/></circle><circle cx="800" cy="700" r="120" fill="url(%23g1)"><animateTransform attributeName="transform" type="translate" values="0 0; -40 60; 0 0" dur="14s" repeatCount="indefinite"/></circle></svg>') no-repeat center/cover;
+            opacity: 0.5;
+        }
+
+        .logo {
+            font-family: 'Amatic SC', cursive;
+            font-size: clamp(4rem, 12vw, 8rem);
+            font-weight: 700;
+            color: var(--matcha-primary);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 2;
+            letter-spacing: 0.05em;
+            text-shadow: 0 4px 20px rgba(124, 179, 66, 0.2), 0 0 10px var(--cute-pink);
+        }
+
+        .logo::after {
+            content: '🍃';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            animation: bounce-leaf 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce-leaf {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .tagline {
+            font-family: 'Crimson Text', serif;
+            font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+            color: var(--text-secondary);
+            margin: 2rem 0 3rem;
+            font-weight: 400;
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            text-shadow: 0 2px 10px rgba(124, 179, 66, 0.1);
+        }
+
+        .opening-banner {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(25px);
+            border: 2px solid var(--cute-pink);
+            border-radius: 30px;
+            padding: 2.5rem 3.5rem;
+            margin: 2rem 0;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 12px 50px rgba(255, 204, 203, 0.2);
+            transform: translateY(0);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .opening-banner:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(255, 204, 203, 0.3);
+        }
+
+        .banner-title {
+            font-family: 'Amatic SC', cursive;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--matcha-primary);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+
+        .banner-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* Cute Map Section */
+        .map-section {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(180deg, var(--matcha-soft), var(--warm-white));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-title {
+            font-family: 'Amatic SC', cursive;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: var(--matcha-primary);
+            margin-bottom: 3rem;
+            text-shadow: 0 3px 15px rgba(124, 179, 66, 0.2);
+        }
+
+        .cute-map {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            background: var(--cream);
+            border: 3px solid var(--cute-pink);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(255, 204, 203, 0.2);
+            overflow: hidden;
+        }
+
+        .map-container {
+            position: relative;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .map-item {
+            position: absolute;
+            font-family: 'Amatic SC', cursive;
+            font-size: 1.4rem;
+            padding: 0.8rem 1.2rem;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid var(--matcha-light);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .map-item:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(124, 179, 66, 0.3);
+        }
+
+        .map-item.naq-matcha {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--matcha-primary);
+            color: white;
+            font-size: 1.8rem;
+            padding: 1rem 2rem;
+            border: 3px solid var(--sunny-yellow);
+        }
+
+        .map-item.burger {
+            top: 20%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--sunny-yellow);
+        }
+
+        .map-item.kedai-runcit {
+            bottom: 20%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--cute-pink);
+        }
+
+        .map-item.laundry {
+            top: 50%;
+            left: 20%;
+            transform: translate(-50%, -50%);
+            background: var(--matcha-soft);
+        }
+
+        .map-item.pool {
+            top: 50%;
+            right: 20%;
+            transform: translate(50%, -50%);
+            background: #90caf9;
+        }
+
+        .map-decoration {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.6;
+            animation: float-deco 8s ease-in-out infinite;
+        }
+
+        .deco-leaf1 { top: 10%; left: 10%; }
+        .deco-leaf2 { bottom: 15%; right: 15%; animation-delay: 2s; }
+        .deco-flower { top: 20%; right: 10%; animation-delay: 1s; }
+
+        @keyframes float-deco {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Working Hours */
+        .working-hours {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid var(--sunny-yellow);
+            border-radius: 20px;
+            max-width: 500px;
+            margin: 2rem auto;
+            text-align: center;
+        }
+
+        .hours-title {
+            font-family: 'Amatic SC', cursive;
+            font-size: 1.8rem;
+            color: var(--matcha-primary);
+            margin-bottom: 1rem;
+        }
+
+        .hours-details {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Amatic SC', cursive;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: var(--matcha-primary);
+            margin-bottom: 4rem;
+            position: relative;
+            font-weight: 700;
+            text-shadow: 0 3px 15px rgba(124, 179, 66, 0.2);
+        }
+
+        .section-title::after {
+            content: '🌸';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5rem;
+            animation: spin-flower 5s linear infinite;
+        }
+
+        @keyframes spin-flower {
+            0% { transform: translateX(-50%) rotate(0deg); }
+            100% { transform: translateX(-50%) rotate(360deg); }
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .menu-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--cute-pink);
+            border-radius: 30px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(255, 204, 203, 0.15);
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--matcha-light), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .menu-card:hover::before {
+            left: 100%;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 60px rgba(255, 204, 203, 0.25);
+            border-color: var(--matcha-light);
+        }
+
+        .beverage-display {
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .glass {
+            width: 90px;
+            height: 150px;
+            position: relative;
+            filter: drop-shadow(0 8px 16px rgba(124, 179, 66, 0.2));
+            transition: all 0.4s ease;
+        }
+
+        .menu-card:hover .glass {
+            transform: scale(1.15);
+            filter: drop-shadow(0 12px 24px rgba(124, 179, 66, 0.3));
+        }
+
+        /* Glass Styles */
+        .glass-iced {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(174, 213, 129, 0.4) 30%, rgba(124, 179, 66, 0.6) 100%);
+            border: 3px solid var(--matcha-light);
+            border-radius: 15px;
+        }
+
+        .glass-latte {
+            background: linear-gradient(180deg, rgba(255, 248, 240, 0.9) 0%, rgba(174, 213, 129, 0.5) 60%, rgba(124, 179, 66, 0.7) 100%);
+            border: 3px solid var(--cute-pink);
+            border-radius: 50px;
+            width: 100px;
+            height: 130px;
+        }
+
+        .glass-strawberry {
+            background: linear-gradient(180deg, rgba(255, 192, 203, 0.4) 0%, rgba(174, 213, 129, 0.5) 50%, rgba(124, 179, 66, 0.7) 100%);
+            border: 3px solid var(--cute-pink);
+            border-radius: 20px;
+        }
+
+        .glass-blueberry {
+            background: linear-gradient(180deg, rgba(173, 216, 230, 0.5) 0%, rgba(174, 213, 129, 0.5) 50%, rgba(124, 179, 66, 0.7) 100%);
+            border: 3px solid #90caf9;
+            border-radius: 20px;
+        }
+
+        .glass-mango {
+            background: linear-gradient(180deg, rgba(255, 218, 185, 0.5) 0%, rgba(174, 213, 129, 0.5) 50%, rgba(124, 179, 66, 0.7) 100%);
+            border: 3px solid var(--sunny-yellow);
+            border-radius: 20px;
+        }
+
+        .glass-coconut {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(174, 213, 129, 0.5) 50%, rgba(124, 179, 66, 0.7) 100%);
+            border: 3px solid var(--cute-pink);
+            border-radius: 25px;
+        }
+
+        .ice-cube {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid var(--matcha-light);
+            border-radius: 4px;
+            animation: float-ice 3s ease-in-out infinite;
+        }
+
+        .ice1 { width: 12px; height: 12px; top: 20px; left: 15px; animation-delay: 0s; }
+        .ice2 { width: 10px; height: 10px; top: 40px; right: 18px; animation-delay: 1s; }
+        .ice3 { width: 14px; height: 14px; top: 65px; left: 18px; animation-delay: 2s; }
+
+        @keyframes float-ice {
+            0%, 100% { transform: translateY(0px); opacity: 0.8; }
+            50% { transform: translateY(-10px); opacity: 1; }
+        }
+
+        .steam-line {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 25px;
+            background: linear-gradient(to top, var(--matcha-light), transparent);
+            border-radius: 2px;
+            animation: steam-rise 2s ease-in-out infinite;
+        }
+
+        .steam-line:nth-child(2) { left: 40%; animation-delay: 0.6s; }
+        .steam-line:nth-child(3) { left: 60%; animation-delay: 1.2s; }
+
+        @keyframes steam-rise {
+            0% { opacity: 0; transform: translateX(-50%) translateY(0); }
+            50% { opacity: 0.9; }
+            100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+        }
+
+        .fruit-float {
+            position: absolute;
+            font-size: 1.2rem;
+            animation: fruit-bob 2.5s ease-in-out infinite;
+        }
+
+        .strawberry { top: 15px; right: 12px; animation-delay: 0s; }
+        .blueberry1 { top: 25px; left: 15px; font-size: 0.8rem; animation-delay: 0.8s; }
+        .blueberry2 { top: 45px; right: 15px; font-size: 0.8rem; animation-delay: 1.6s; }
+        .blueberry3 { top: 65px; left: 15px; font-size: 0.8rem; animation-delay: 0.4s; }
+        .mango-slice { top: 20px; left: 15px; animation-delay: 1.2s; }
+        .coconut-flake { top: 25px; right: 15px; animation-delay: 0.6s; }
+
+        @keyframes fruit-bob {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(5deg); }
+        }
+
+        .menu-info {
+            text-align: center;
+        }
+
+        .menu-name {
+            font-family: 'Amatic SC', cursive;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .menu-description {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .price-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+        }
+
+        .price {
+            font-family: 'Amatic SC', cursive;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--matcha-primary);
+        }
+
+        .order-btn {
+            background: linear-gradient(135deg, var(--matcha-primary), var(--sunny-yellow));
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-family: 'Amatic SC', cursive;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(124, 179, 66, 0.3);
+        }
+
+        .order-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .order-btn:hover::before {
+            left: 100%;
+        }
+
+        .order-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(124, 179, 66, 0.4);
+        }
+
+        /* Cart Sidebar */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(3px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 998;
+        }
+
+        .cart-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: var(--cream);
+            backdrop-filter: blur(20px);
+            border-left: 2px solid var(--cute-pink);
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+            transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.show {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--cute-pink);
+        }
+
+        .cart-title {
+            font-family: 'Amatic SC', cursive;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--matcha-primary);
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-cart:hover {
+            background: var(--cute-pink);
+            color: var(--matcha-primary);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--matcha-soft);
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-family: 'Amatic SC', cursive;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .cart-item-qty {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .cart-item-price {
+            font-weight: 700;
+            color: var(--matcha-primary);
+        }
+
+        .cart-total {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--sunny-yellow);
+            text-align: center;
+        }
+
+        .total-amount {
+            font-family: 'Amatic SC', cursive;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--matcha-primary);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--matcha-primary), var(--sunny-yellow));
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 20px;
+            font-family: 'Amatic SC', cursive;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(124, 179, 66, 0.3);
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(124, 179, 66, 0.4);
+        }
+
+        .clear-btn {
+            background: var(--cute-pink);
+            color: var(--text-primary);
+            margin-top: 0.5rem;
+        }
+
+        .clear-btn:hover {
+            background: var(--matcha-light);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--matcha-soft), var(--warm-white));
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+            border-top: 2px solid var(--cute-pink);
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-title {
+            font-family: 'Amatic SC', cursive;
+            font-size: 2.2rem;
+            color: var(--matcha-primary);
+            margin-bottom: 2rem;
+            font-weight: 700;
+            text-shadow: 0 3px 15px rgba(124, 179, 66, 0.2);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 25px;
+            border: 2px solid var(--cute-pink);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(255, 204, 203, 0.25);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--matcha-primary);
+        }
+
+        .contact-title {
+            font-family: 'Amatic SC', cursive;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--matcha-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-details {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .opening-banner {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+
+            .container {
+                padding: 3rem 1rem;
+            }
+
+            .map-container {
+                height: 250px;
+            }
+
+            .map-item {
+                font-size: 1.2rem;
+                padding: 0.6rem 1rem;
+            }
+
+            .map-item.naq-matcha {
+                font-size: 1.5rem;
+                padding: 0.8rem 1.5rem;
+            }
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-leaves">
+        <!-- Leaves will be generated by JavaScript -->
+    </div>
+
+    <section class="hero">
+        <h1 class="logo">NAQ MATCHA</h1>
+        <p class="tagline">A Whimsical Journey Through Authentic Japanese Matcha Bliss</p>
+        <div class="opening-banner">
+            <div class="banner-title">🍃 Freshly Brewed Magic</div>
+            <div class="banner-subtitle">Dive into our ceremonial-grade matcha, crafted with love to spark joy and soothe your soul.</div>
+        </div>
+    </section>
+
+    <section class="map-section">
+        <h2 class="map-title">Find Our Cozy Matcha Haven</h2>
+        <div class="cute-map">
+            <div class="working-hours">
+                <div class="hours-title">Our Cozy Hours</div>
+                <div class="hours-details">Monday - Saturday<br>6:00 PM - 10:00 PM<br>Palm Spring @ Damansara, Sunway Damansara, 47810 Petaling Jaya, Selangor</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">Our Enchanting Matcha Creations</h2>
+        <div class="menu-grid">
+            <div class="menu-card fade-in">
+                <div class="beverage-display">
+                    <div class="glass glass-iced">
+                        <div class="ice-cube ice1"></div>
+                        <div class="ice-cube ice2"></div>
+                        <div class="ice-cube ice3"></div>
+                    </div>
+                </div>
+                <div class="menu-info">
+                    <h3 class="menu-name">Iced Matcha</h3>
+                    <p class="menu-description">A refreshing burst of pure matcha, chilled to perfection with a hint of sweetness.</p>
+                    <div class="price-section">
+                        <span class="price">RM 11</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-card fade-in">
+                <div class="beverage-display">
+                    <div class="glass glass-latte">
+                        <div class="steam-line"></div>
+                        <div class="steam-line"></div>
+                        <div class="steam-line"></div>
+                    </div>
+                </div>
+                <div class="menu-info">
+                    <h3 class="menu-name">Matcha Latte</h3>
+                    <p class="menu-description">Velvety coconut milk swirled with rich matcha for a warm, comforting hug in a cup.</p>
+                    <div class="price-section">
+                        <span class="price">RM 11</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-card fade-in">
+                <div class="beverage-display">
+                    <div class="glass glass-strawberry">
+                        <div class="fruit-float strawberry">🍓</div>
+                        <div class="ice-cube ice2"></div>
+                        <div class="ice-cube ice3"></div>
+                    </div>
+                </div>
+                <div class="menu-info">
+                    <h3 class="menu-name">Matcha Strawberry</h3>
+                    <p class="menu-description">Sweet strawberries dance with earthy matcha in this delightful, fruity fusion.</p>
+                    <div class="price-section">
+                        <span class="price">RM 12</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-card fade-in">
+                <div class="beverage-display">
+                    <div class="glass glass-blueberry">
+                        <div class="fruit-float blueberry1">🫐</div>
+                        <div class="fruit-float blueberry2">🫐</div>
+                        <div class="fruit-float blueberry3">🫐</div>
+                        <div class="ice-cube ice1"></div>
+                    </div>
+                </div>
+                <div class="menu-info">
+                    <h3 class="menu-name">Matcha Blueberry</h3>
+                    <p class="menu-description">Juicy blueberries meet vibrant matcha for a refreshing, antioxidant-packed treat.</p>
+                    <div class="price-section">
+                        <span class="price">RM 12</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-card fade-in">
+                <div class="beverage-display">
+                    <div class="glass glass-mango">
+                        <div class="fruit-float mango-slice">🥭</div>
+                        <div class="ice-cube ice1"></div>
+                        <div class="ice-cube ice2"></div>
+                    </div>
+                </div>
+                <div class="menu-info">
+                    <h3 class="menu-name">Matcha Mango</h3>
+                    <p class="menu-description">Tropical mango blends with matcha for a sunny, exotic sip of paradise.</p>
+                    <div class="price-section">
+                        <span class="price">RM 12</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-card fade-in">
+                <div class="beverage-display">
+                    <div class="glass glass-coconut">
+                        <div class="fruit-float coconut-flake">🥥</div>
+                        <div class="ice-cube ice2"></div>
+                        <div class="ice-cube ice3"></div>
+                    </div>
+                </div>
+                <div class="menu-info">
+                    <h3 class="menu-name">Matcha Coconut</h3>
+                    <p class="menu-description">Creamy coconut milk embraces matcha for a smooth, indulgent tropical escape.</p>
+                    <div class="price-section">
+                        <span class="price">RM 11</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3 class="cart-title">Your Matcha Magic</h3>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-total">
+            <div class="total-amount" id="cartTotal">Total: RM 0</div>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">Complete Order</button>
+        <button class="checkout-btn clear-btn" onclick="clearCart()">Clear All</button>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <h3 class="footer-title">Join Our Matcha Family</h3>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-title">Our Cozy Spot</div>
+                    <div class="contact-details">Palm Spring @ Damansara<br>Sunway Damansara, 47810 Petaling Jaya, Selangor</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">☎️</div>
+                    <div class="contact-title">Say Hello</div>
+                    <div class="contact-details">+60 12-345-6789</div>
+                </div>
+            </div>
+            <div style="margin-top: 3rem; padding-top: 2rem; border-top: 2px solid var(--cute-pink);">
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">© 2025 NAQ MATCHA. Brewed with love and a sprinkle of matcha magic. 🌿</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+        let total = 0;
+
+        function createFloatingLeaves() {
+            const container = document.querySelector('.floating-leaves');
+            const leafEmojis = ['🍃', '🌿', '🍀', '🌸'];
+            
+            for (let i = 0; i < 25; i++) {
+                const leaf = document.createElement('div');
+                leaf.className = 'leaf';
+                leaf.textContent = leafEmojis[Math.floor(Math.random() * leafEmojis.length)];
+                leaf.style.left = Math.random() * 100 + '%';
+                leaf.style.animationDelay = Math.random() * 12 + 's';
+                leaf.style.animationDuration = (12 + Math.random() * 8) + 's';
+                leaf.style.fontSize = (1.5 + Math.random() * 0.8) + 'rem';
+                container.appendChild(leaf);
+            }
+        }
+
+        function addToCart(itemName, price) {
+            cart.push({ name: itemName, price: price });
+            total += price;
+            updateCartDisplay();
+            showCart();
+            
+            const button = event.target;
+            const originalText = button.textContent;
+            button.style.background = 'linear-gradient(135deg, var(--sunny-yellow), var(--matcha-primary))';
+            button.textContent = '✨ Added!';
+            
+            setTimeout(() => {
+                button.style.background = 'linear-gradient(135deg, var(--matcha-primary), var(--sunny-yellow))';
+                button.textContent = originalText;
+            }, 1200);
+        }
+
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            cartItems.innerHTML = '';
+            
+            const groupedItems = {};
+            cart.forEach(item => {
+                if (groupedItems[item.name]) {
+                    groupedItems[item.name].quantity++;
+                } else {
+                    groupedItems[item.name] = { ...item, quantity: 1 };
+                }
+            });
+            
+            Object.values(groupedItems).forEach(item => {
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-qty">Quantity: ${item.quantity}</div>
+                    </div>
+                    <div class="cart-item-price">RM ${item.price * item.quantity}</div>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+            
+            cartTotal.textContent = `Total: RM ${total}`;
+        }
+
+        function showCart() {
+            document.getElementById('cartSidebar').classList.add('show');
+            document.getElementById('cartOverlay').classList.add('show');
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cartSidebar');
+            const overlay = document.getElementById('cartOverlay');
+            sidebar.classList.toggle('show');
+            overlay.classList.toggle('show');
+        }
+
+        function clearCart() {
+            cart = [];
+            total = 0;
+            updateCartDisplay();
+            toggleCart();
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('🍵 Your cart is empty! Pick some magical matcha drinks to start your journey!');
+                return;
+            }
+            
+            const orderSummary = cart.map(item => item.name).join('\n• ');
+            alert(`🌿 Thank you for choosing NAQ MATCHA!\n\nYour Order:\n• ${orderSummary}\n\nTotal: RM ${total}\n\nWe'll reach out soon to arrange your matcha adventure. ✨`);
+            clearCart();
+        }
+
+        function handleScrollAnimations() {
+            const elements = document.querySelectorAll('.fade-in:not(.visible)');
+            const windowHeight = window.innerHeight;
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        function handleParallax() {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        }
+
+        function smoothScrollTo(targetY, duration = 1000) {
+            const startY = window.scrollY;
+            const difference = targetY - startY;
+            const startTime = performance.now();
+
+            function step(currentTime) {
+                const elapsedTime = currentTime - startTime;
+                const progress = Math.min(elapsedTime / duration, 1);
+                const ease = easeInOutCubic(progress);
+                
+                window.scrollTo(0, startY + (difference * ease));
+                
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                }
+            }
+            
+            requestAnimationFrame(step);
+        }
+
+        function easeInOutCubic(t) {
+            return t < 0.5 ? 4 * t * t * t : (t - 1) * (2 * t - 2) * (2 * t - 2) + 1;
+        }
+
+        function initPageLoad() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.6s ease';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initPageLoad();
+            createFloatingLeaves();
+            handleScrollAnimations();
+            
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const fadeInObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        fadeInObserver.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in').forEach(el => {
+                fadeInObserver.observe(el);
+            });
+
+            const menuCards = document.querySelectorAll('.menu-card');
+            menuCards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.classList.add('visible');
+                }, index * 200 + 500);
+            });
+
+            document.querySelectorAll('.order-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'translateY(-3px)';
+                    }, 100);
+                });
+            });
+        });
+
+        let ticking = false;
+        
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    handleScrollAnimations();
+                    handleParallax();
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const sidebar = document.getElementById('cartSidebar');
+                if (sidebar.classList.contains('show')) {
+                    toggleCart();
+                }
+            }
+            
+            if (e.key === 'm' || e.key === 'M') {
+                const menuSection = document.querySelector('.container');
+                if (menuSection) {
+                    smoothScrollTo(menuSection.offsetTop - 50);
+                }
+            }
+        });
+
+        document.addEventListener('selectstart', (e) => {
+            if (e.target.tagName === 'BUTTON') {
+                e.preventDefault();
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            handleScrollAnimations();
+        });
+
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                const sidebar = document.getElementById('cartSidebar');
+                
+                if (diff > 0 && !sidebar.classList.contains('show')) {
+                    showCart();
+                } else if (diff < 0 && sidebar.classList.contains('show')) {
+                    toggleCart();
+                }
+            }
+        }
+
+        function preloadImages() {
+            const imageUrls = [];
+            imageUrls.forEach(url => {
+                const img = new Image();
+                img.src = url;
+            });
+        }
+
+        window.addEventListener('load', preloadImages);
+    </script>
+</body>
+</html>
