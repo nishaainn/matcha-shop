@@ -1193,13 +1193,17 @@
             
             // Format WhatsApp message
             let message = `New Order from NAQ Matcha:\n\n`;
+            message += `Name: ${customerName}\n`;
+            message += `Phone Number: ${customerPhone}\n`;
+            message += `Date and Time: ${dateTime}\n\n`;
+            message += `Order:\n`;
             Object.values(groupedItems).forEach((item, index) => {
-                message += `${index + 1}. ${item.name}\n   Name: ${customerName}\n   Phone: ${customerPhone}\n   Time: ${dateTime}\n   Quantity: ${item.quantity}\n\n`;
+                message += `${index + 1}. ${item.name} - Quantity: ${item.quantity}\n`;
             });
-            message += `Total: RM ${total}`;
+            message += `\nTotal: RM ${total}`;
             
-            // WhatsApp phone number (Malaysia format: +601124006723)
-            const phoneNumber = '+601124006723';
+            // WhatsApp phone number (Malaysia format: +60177246673)
+            const phoneNumber = '+60177246673';
             const encodedMessage = encodeURIComponent(message);
             const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
             
