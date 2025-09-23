@@ -910,7 +910,10 @@
                     <h3 class="menu-name">Signature Matcha Latte</h3>
                     <p class="menu-description">ceremonial matcha harmoniously balanced with artisanal coconut milk, creating an ethereal symphony of flavor</p>
                     <div class="menu-price">RM 11</div>
-                    <button class="menu-btn" onclick="addToCart('Signature Latte', 11)">add to collection</button>
+                    <div class="menu-quantity" style="display: flex; justify-content: center; gap: 1rem; align-items: center;">
+                        <input type="number" id="qty-latte" min="1" value="1" style="width: 60px; padding: 5px; border: 1px solid var(--matcha-deep); border-radius: 5px; text-align: center;">
+                        <button class="menu-btn" onclick="addToCart('Signature Matcha Latte', 11, 'qty-latte')">add to collection</button>
+                    </div>
                 </div>
             </div>
             <div class="menu-card">
@@ -921,7 +924,10 @@
                     <h3 class="menu-name">Matcha Strawberry</h3>
                     <p class="menu-description">premium matcha elevated by handpicked strawberries, a delicate dance of earth and sweetness</p>
                     <div class="menu-price">RM 12</div>
-                    <button class="menu-btn" onclick="addToCart('Strawberry Fusion', 12)">add to collection</button>
+                    <div class="menu-quantity" style="display: flex; justify-content: center; gap: 1rem; align-items: center;">
+                        <input type="number" id="qty-strawberry" min="1" value="1" style="width: 60px; padding: 5px; border: 1px solid var(--matcha-deep); border-radius: 5px; text-align: center;">
+                        <button class="menu-btn" onclick="addToCart('Matcha Strawberry', 12, 'qty-strawberry')">add to collection</button>
+                    </div>
                 </div>
             </div>
             <div class="menu-card">
@@ -932,7 +938,10 @@
                     <h3 class="menu-name">Matcha Blueberry</h3>
                     <p class="menu-description">antioxidant-rich blueberries unite with pure matcha, creating a wellness masterpiece of profound depth</p>
                     <div class="menu-price">RM 12</div>
-                    <button class="menu-btn" onclick="addToCart('Blueberry Elixir', 12)">add to collection</button>
+                    <div class="menu-quantity" style="display: flex; justify-content: center; gap: 1rem; align-items: center;">
+                        <input type="number" id="qty-blueberry" min="1" value="1" style="width: 60px; padding: 5px; border: 1px solid var(--matcha-deep); border-radius: 5px; text-align: center;">
+                        <button class="menu-btn" onclick="addToCart('Matcha Blueberry', 12, 'qty-blueberry')">add to collection</button>
+                    </div>
                 </div>
             </div>
             <div class="menu-card">
@@ -943,7 +952,10 @@
                     <h3 class="menu-name">Matcha Mango</h3>
                     <p class="menu-description">exotic mango essence merged with ceremonial matcha, an escape to paradise in every sip</p>
                     <div class="menu-price">RM 12</div>
-                    <button class="menu-btn" onclick="addToCart('Tropical Harmony', 12)">add to collection</button>
+                    <div class="menu-quantity" style="display: flex; justify-content: center; gap: 1rem; align-items: center;">
+                        <input type="number" id="qty-mango" min="1" value="1" style="width: 60px; padding: 5px; border: 1px solid var(--matcha-deep); border-radius: 5px; text-align: center;">
+                        <button class="menu-btn" onclick="addToCart('Matcha Mango', 12, 'qty-mango')">add to collection</button>
+                    </div>
                 </div>
             </div>
             <div class="menu-card">
@@ -954,7 +966,10 @@
                     <h3 class="menu-name">Matcha Coconut</h3>
                     <p class="menu-description">pure coconut essence blended with authentic matcha, a transcendent journey to inner tranquility</p>
                     <div class="menu-price">RM 11</div>
-                    <button class="menu-btn" onclick="addToCart('Coconut Serenity', 11)">add to collection</button>
+                    <div class="menu-quantity" style="display: flex; justify-content: center; gap: 1rem; align-items: center;">
+                        <input type="number" id="qty-coconut" min="1" value="1" style="width: 60px; padding: 5px; border: 1px solid var(--matcha-deep); border-radius: 5px; text-align: center;">
+                        <button class="menu-btn" onclick="addToCart('Matcha Coconut', 11, 'qty-coconut')">add to collection</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -991,6 +1006,14 @@
         <div class="cart-header">
             <h3 class="cart-title">your collection</h3>
             <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="form-group" style="margin-bottom: 1rem;">
+            <label for="customer-name" style="font-family: 'Playfair Display', serif; color: var(--matcha-deep); font-size: 1.2rem;">Your Name</label>
+            <input type="text" id="customer-name" placeholder="Enter your name" style="width: 100%; padding: 0.8rem; border: 1px solid var(--matcha-deep); border-radius: 5px; font-family: 'Inter', sans-serif;">
+        </div>
+        <div class="form-group" style="margin-bottom: 2rem;">
+            <label for="customer-phone" style="font-family: 'Playfair Display', serif; color: var(--matcha-deep); font-size: 1.2rem;">Your Phone Number</label>
+            <input type="tel" id="customer-phone" placeholder="Enter your phone number" style="width: 100%; padding: 0.8rem; border: 1px solid var(--matcha-deep); border-radius: 5px; font-family: 'Inter', sans-serif;">
         </div>
         <div id="cartItems">
             <p style="color: var(--charcoal-soft); text-align: center; padding: 3rem 0; font-weight: 300; font-style: italic;">your collection awaits</p>
@@ -1040,9 +1063,10 @@
             document.documentElement.style.setProperty('--y', e.clientY + 'px');
         });
 
-        function addToCart(itemName, price) {
-            cart.push({ name: itemName, price: price });
-            total += price;
+        function addToCart(itemName, price, quantityId) {
+            const quantity = parseInt(document.getElementById(quantityId).value) || 1;
+            cart.push({ name: itemName, price: price, quantity: quantity });
+            total += price * quantity;
             updateCartDisplay();
             showFloatingCart();
             
@@ -1054,8 +1078,9 @@
             button.textContent = 'added to collection';
             
             setTimeout(() => {
-                button.style.background = 'linear-gradient(135deg, var(--matcha-deep) 0%, var(--matcha-rich) 100%)';
-                button.style.color = 'var(--ivory)';
+                button.style.background = 'transparent';
+                button.style.color = 'var(--matcha-deep)';
+                button.style.border = '2px solid var(--matcha-deep)';
                 button.textContent = originalText;
             }, 1500);
         }
@@ -1075,10 +1100,11 @@
             // Group items by name
             const groupedItems = {};
             cart.forEach(item => {
-                if (groupedItems[item.name]) {
-                    groupedItems[item.name].quantity++;
+                const key = `${item.name}-${item.price}`; // Unique key for same item with same price
+                if (groupedItems[key]) {
+                    groupedItems[key].quantity += item.quantity;
                 } else {
-                    groupedItems[item.name] = { ...item, quantity: 1 };
+                    groupedItems[key] = { ...item };
                 }
             });
             
@@ -1129,8 +1155,58 @@
                 return;
             }
             
-            const orderSummary = cart.map(item => `• ${item.name}`).join('\n');
-            alert(`Thank you for choosing NAQ MATCHA\n\nYour Collection:\n${orderSummary}\n\nTotal Investment: RM ${total}\n\nWe will contact you shortly to arrange your ceremonial experience.`);
+            const customerName = document.getElementById('customer-name').value.trim();
+            if (!customerName) {
+                alert('Please enter your name to complete the order.');
+                return;
+            }
+            
+            const customerPhone = document.getElementById('customer-phone').value.trim();
+            if (!customerPhone) {
+                alert('Please enter your phone number to complete the order.');
+                return;
+            }
+            
+            // Get current date and time
+            const now = new Date();
+            const dateTime = now.toLocaleString('en-US', {
+                timeZone: 'Asia/Kuala_Lumpur', // Malaysia timezone
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: 'numeric',
+                minute: 'numeric',
+                hour12: true
+            });
+            
+            // Group items for WhatsApp message
+            const groupedItems = {};
+            cart.forEach(item => {
+                const key = `${item.name}-${item.price}`;
+                if (groupedItems[key]) {
+                    groupedItems[key].quantity += item.quantity;
+                } else {
+                    groupedItems[key] = { ...item };
+                }
+            });
+            
+            // Format WhatsApp message
+            let message = `New Order from NAQ Matcha:\n\n`;
+            Object.values(groupedItems).forEach((item, index) => {
+                message += `${index + 1}. ${item.name}\n   Name: ${customerName}\n   Phone: ${customerPhone}\n   Time: ${dateTime}\n   Quantity: ${item.quantity}\n\n`;
+            });
+            message += `Total: RM ${total}`;
+            
+            // WhatsApp phone number (Malaysia format: +601124006723)
+            const phoneNumber = '+601124006723';
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            
+            // Open WhatsApp
+            window.open(whatsappUrl, '_blank');
+            
+            // Clear cart after checkout
             clearCart();
             toggleCart();
         }
